@@ -1,0 +1,19 @@
+included: [Sources, Tests, Examples]
+opt_in_rules: [empty_count, force_unwrapping, closure_spacing, modifier_order]
+force_cast: error
+force_try: error
+force_unwrapping: error
+line_length:
+  warning: 120
+  error: 150
+function_body_length:
+  warning: 40
+  error: 60
+type_body_length:
+  warning: 250
+  error: 350
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+identifier_name:
+  excluded: [id, x, y]
