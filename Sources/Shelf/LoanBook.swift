@@ -30,6 +30,16 @@ public final class LoanBook<Item: Lendable> {
         return loan.item.receipt(for: loan.borrower)
     }
 
+    /// Return a reminder tied to this particular checkout. The notebook owns the
+    /// loan, so keeping the closure cannot prolong it or reach a later borrower.
+    public func reminder(for id: Item.ID) -> () -> String? {
+        let loan = active[id]
+        return { [weak loan] in
+            guard let loan = loan else { return nil }
+            return "Hi \(loan.borrower), could you bring back \(loan.item.title)?"
+        }
+    }
+
     /// Return false for an item that was already checked in.
     @discardableResult
     public func checkIn(_ id: Item.ID) -> Bool {
